@@ -37,7 +37,7 @@ Nếu đã hoàn thành vòng 3, thêm một dòng vào bảng.
 
 - **So sánh model sau train với baseline COCO**: round2 đạt mAP50 0.661 so với 0.642 ở baseline (+0.019), nhưng thấp hơn round1 (0.681). So với baseline, AP50 `car` tăng 0.869 → 0.908, `truck` giảm 0.317 → 0.302, `pedestrian` tăng 0.741 → 0.773.
 - `car` cải thiện nhiều nhất so với baseline (+0.039 AP50); `truck` kém nhất, giảm 0.015 và có AP50 thấp nhất (0.302). So với round1, cả ba lớp đều giảm AP50, nhiều nhất là `truck` (0.343 → 0.302). Bộ test chỉ có 7 box truck nên kết quả lớp này dễ dao động theo một số ít dự đoán.
-- **Lỗi theo ID ảnh**: round2 vẫn bỏ sót `car` trong `d19_084.jpg` (FN). Box GT nằm trong vùng xe lớn bên phải ảnh; giả thuyết là xe bị che khuất khiến model bỏ sót. Trong `d19_024.jpg`, model dự đoán thêm một box `truck` chồng lên truck đã phát hiện (FP, confidence 0.3706); giả thuyết là model tạo box trùng cho cùng một vật thể.
+- **Lỗi theo ID ảnh**: round2 vẫn bỏ sót `car` trong `d19_084.jpg` (FN). Box nằm trong vùng xe lớn bên phải ảnh, xe bị che khuất khiến model bỏ sót. Trong `d19_024.jpg`, model dự đoán thêm một box `truck` chồng lên truck, model tạo box trùng cho cùng một vật thể.
 - Ảnh round2 được model chọn theo độ bất định sau round1; 20 ảnh round0 là tập khởi đầu. Repo không lưu lý do chọn từng ảnh round0 nên chưa thể đối chiếu sâu hơn về nội dung ảnh.
 
 Tìm dự đoán theo ID trong `results/roundN/test_predictions.csv`. Trong `preview.jpg`, box xanh là nhãn test và box đỏ là dự đoán. CSV và preview chỉ hiện dự đoán có độ tin cậy từ 0,25. AP50 còn tính dự đoán dưới ngưỡng này.
